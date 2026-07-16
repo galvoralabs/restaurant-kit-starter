@@ -1,0 +1,252 @@
+/* Restaurant hero — centered editorial v2 (reference layout, refined) */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+.restaurant-hero-landing {
+  --restaurant-table-surface: #e5ddd2;
+  --restaurant-menu-gap: clamp(3rem, 8vw, 6rem);
+  --landing-canvas: min(96vw, 68rem);
+
+  background-color: var(--restaurant-table-surface);
+  padding-bottom: var(--restaurant-menu-gap);
+}
+
+.restaurant-hero {
+  --hero-ink: #14100c;
+  --hero-muted: #5c4e42;
+  --hero-gold: #9a7b2e;
+  --hero-gold-soft: #c4a24a;
+  --hero-header-offset: calc(
+    2 * clamp(0.4rem, 0.9vw, 0.65rem) + clamp(5.5rem, 9vw, 7.5rem)
+  );
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100svh - var(--hero-header-offset));
+  min-height: calc(100dvh - var(--hero-header-offset));
+  padding: 0 clamp(1.25rem, 5vw, 2.5rem);
+}
+
+.restaurant-hero__stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.restaurant-hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.85rem, 3vw, 1.35rem);
+  width: min(100%, 22rem);
+  margin-bottom: clamp(1.35rem, 3.5vw, 2rem);
+}
+
+.restaurant-hero__eyebrow-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(154, 123, 46, 0.45) 35%,
+    rgba(154, 123, 46, 0.45) 65%,
+    transparent
+  );
+}
+
+.restaurant-hero__eyebrow-text {
+  margin: 0;
+  font-family: var(--font-body, ui-sans-serif, system-ui, sans-serif);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--hero-gold);
+  white-space: nowrap;
+}
+
+.restaurant-hero__eyebrow-dot {
+  margin-inline: 0.35rem;
+  opacity: 0.65;
+}
+
+.restaurant-hero__headline {
+  margin: 0;
+  font-family: 'Cormorant Garamond', var(--font-display), Georgia, serif;
+  font-size: clamp(2.65rem, 7.5vw, 4.35rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--hero-ink);
+  text-wrap: balance;
+}
+
+.restaurant-hero__headline-lead {
+  display: block;
+  font-weight: 700;
+}
+
+.restaurant-hero__headline-accent {
+  display: block;
+  margin-top: 0.12em;
+  font-size: 1.08em;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--hero-gold-soft);
+}
+
+.restaurant-hero__lede {
+  margin: clamp(1.25rem, 3vw, 1.75rem) 0 0;
+  max-width: 34rem;
+  font-family: var(--font-body, ui-sans-serif, system-ui, sans-serif);
+  font-size: clamp(0.92rem, 1.4vw, 1.02rem);
+  font-weight: 400;
+  line-height: 1.72;
+  color: var(--hero-muted);
+  text-wrap: pretty;
+}
+
+.restaurant-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: clamp(1.75rem, 4vw, 2.25rem);
+}
+
+.restaurant-hero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 10.5rem;
+  min-height: 2.85rem;
+  padding: 0.65rem 1.65rem;
+  border-radius: 999px;
+  border: none;
+  font-family: var(--font-body, ui-sans-serif, system-ui, sans-serif);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.restaurant-hero__btn--primary {
+  color: #faf8f4;
+  background-color: var(--hero-ink);
+  box-shadow: 0 10px 28px rgba(20, 16, 12, 0.18);
+}
+
+.restaurant-hero__btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(20, 16, 12, 0.24);
+}
+
+.restaurant-hero__btn--ghost {
+  color: var(--hero-ink);
+  background-color: transparent;
+  border: 1px solid rgba(20, 16, 12, 0.18);
+}
+
+.restaurant-hero__btn--ghost:hover {
+  color: var(--hero-gold);
+  border-color: rgba(154, 123, 46, 0.45);
+  transform: translateY(-2px);
+}
+
+.restaurant-hero__discover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: clamp(2.25rem, 5vw, 3rem);
+  text-decoration: none;
+  color: rgba(92, 78, 66, 0.7);
+  transition: color 0.2s ease;
+}
+
+.restaurant-hero__discover:hover {
+  color: var(--hero-gold);
+}
+
+.restaurant-hero__discover-label {
+  font-family: var(--font-body, ui-sans-serif, system-ui, sans-serif);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.restaurant-hero__discover-line {
+  width: 1px;
+  height: 2.25rem;
+  background: linear-gradient(180deg, currentColor, transparent);
+  animation: restaurant-hero-discover-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes restaurant-hero-discover-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scaleY(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@media (max-width: 767px) {
+  .restaurant-hero-landing {
+    overflow-x: clip;
+    padding-inline: clamp(0.85rem, 4vw, 1.15rem);
+  }
+
+  .restaurant-hero {
+    --hero-header-offset: 3.65rem;
+    min-height: calc(100svh - var(--hero-header-offset));
+    min-height: calc(100dvh - var(--hero-header-offset));
+    padding-inline: 1.35rem;
+  }
+
+  .restaurant-hero__headline {
+    font-size: clamp(2.2rem, 10.5vw, 3rem);
+  }
+
+  .restaurant-hero__actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 16rem;
+  }
+
+  .restaurant-hero__btn {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .restaurant-hero__discover-line {
+    animation: none;
+  }
+}
+
+.restaurant-landing__fade {
+  height: 4rem;
+  background: linear-gradient(180deg, #ebe4d8 0%, var(--color-background) 100%);
+}

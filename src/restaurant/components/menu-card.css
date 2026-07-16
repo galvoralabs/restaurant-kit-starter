@@ -1,0 +1,1701 @@
+/* ── Linen menu board — flat printed menu on the table ──────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+.menu-linen {
+  --menu-paper: #faf7f2;
+  --menu-paper-edge: #ebe4d8;
+  --menu-ink: #2c1f14;
+  --menu-ink-muted: #6b5340;
+  --menu-gold: #b8942e;
+  --menu-gold-light: #d4b85a;
+  --menu-rule: rgba(184, 148, 46, 0.35);
+  --menu-content-pad-x: clamp(1.25rem, 4vw, 2.5rem);
+
+  position: relative;
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.menu-linen__surface {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--menu-paper-edge);
+  background-color: var(--menu-paper);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.94) inset,
+    0 0 0 1px rgba(212, 184, 90, 0.14) inset,
+    0 28px 64px rgba(44, 31, 20, 0.2),
+    0 10px 28px rgba(44, 31, 20, 0.12),
+    0 3px 8px rgba(44, 31, 20, 0.08);
+  overflow: hidden;
+}
+
+.menu-linen__surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 3px,
+      rgba(44, 31, 20, 0.018) 3px,
+      rgba(44, 31, 20, 0.018) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 3px,
+      rgba(44, 31, 20, 0.014) 3px,
+      rgba(44, 31, 20, 0.014) 4px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.menu-linen__surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 0%, rgba(255, 255, 255, 0.35), transparent 55%),
+    radial-gradient(ellipse 55% 40% at 92% 88%, rgba(184, 148, 46, 0.04), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.menu-linen__content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Numerals (prices, times, phone) — clean sans, not display serif ─ */
+
+.menu-card-numeral,
+.menu-card-dish__price,
+.menu-card-item__price,
+.visit-panel__contact-link.menu-card-numeral,
+.visit-panel__hours dd {
+  font-family: var(--font-body, ui-sans-serif, system-ui, -apple-system, sans-serif);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Digits woven into serif copy — smaller & lighter so they don’t overpower letters */
+.menu-card-numeral--inline {
+  font-size: 0.84em;
+  font-weight: 500;
+  letter-spacing: 0;
+  vertical-align: baseline;
+}
+
+/* ── Cover (hero) ───────────────────────────────────────────── */
+
+.menu-card-cover {
+  position: relative;
+  border-bottom: 1px solid var(--menu-rule);
+}
+
+.menu-card-cover .restaurant-hero {
+  padding: clamp(2rem, 5vw, 3.5rem) var(--menu-content-pad-x) clamp(2.5rem, 6vw, 4rem);
+}
+
+.menu-card-cover .restaurant-hero__ambient {
+  opacity: 0.7;
+}
+
+.menu-card-cover__ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.25rem var(--menu-content-pad-x) 0;
+}
+
+.menu-card-cover__ornament-line {
+  flex: 1;
+  max-width: 6rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--menu-gold), transparent);
+}
+
+.menu-card-cover__ornament-glyph {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--menu-gold);
+}
+
+/* ── Chapter sections ───────────────────────────────────────── */
+
+.menu-card-chapter {
+  position: relative;
+  padding: clamp(2.5rem, 5vw, 4rem) var(--menu-content-pad-x);
+  scroll-margin-top: clamp(5rem, 12vw, 7rem);
+}
+
+.menu-card-chapter + .menu-card-chapter::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--menu-content-pad-x);
+  right: var(--menu-content-pad-x);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--menu-rule) 15%,
+    var(--menu-gold-light) 50%,
+    var(--menu-rule) 85%,
+    transparent 100%
+  );
+}
+
+.menu-card-chapter__header {
+  text-align: center;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.menu-card-chapter__chapter {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(0.7rem, 1.1vw, 0.8rem);
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--menu-gold);
+  margin-bottom: 0.5rem;
+}
+
+.menu-card-chapter__eyebrow {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--menu-ink-muted);
+  margin-bottom: 0.75rem;
+}
+
+.menu-card-chapter__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--menu-ink);
+  text-wrap: balance;
+}
+
+.menu-card-chapter__subtitle {
+  margin-top: 0.85rem;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--menu-ink-muted);
+  max-width: 32rem;
+  margin-inline: auto;
+  text-wrap: pretty;
+}
+
+.menu-card-chapter__rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.menu-card-chapter__rule-line {
+  width: clamp(2rem, 8vw, 4rem);
+  height: 1px;
+  background: var(--menu-rule);
+}
+
+.menu-card-chapter__rule-diamond {
+  width: 5px;
+  height: 5px;
+  background: var(--menu-gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ── Dish cards (featured) ──────────────────────────────────── */
+
+.menu-card-dish-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+@media (min-width: 640px) {
+  .menu-card-dish-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .menu-card-dish-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.menu-card-dish {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--menu-paper-edge);
+  background: rgba(255, 255, 255, 0.45);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.menu-card-dish:hover {
+  box-shadow: 0 4px 20px rgba(44, 31, 20, 0.08);
+}
+
+.menu-card-dish--featured {
+  border-color: var(--menu-gold-light);
+  box-shadow: 0 0 0 1px rgba(184, 148, 46, 0.15);
+}
+
+.menu-card-dish__image-wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.menu-card-dish__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.menu-card-dish__badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--menu-ink);
+  background: rgba(250, 247, 242, 0.92);
+  border: 1px solid var(--menu-gold-light);
+}
+
+.menu-card-dish__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.15rem 1.25rem 1.35rem;
+  gap: 0.4rem;
+}
+
+.menu-card-dish__category {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--menu-gold);
+}
+
+.menu-card-dish__name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--menu-ink);
+}
+
+.menu-card-dish__description {
+  flex: 1;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--menu-ink-muted);
+}
+
+.menu-card-dish__price {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--menu-gold);
+}
+
+/* ── From the Kitchen panel ───────────────────────────────────── */
+
+.kitchen-panel {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.35rem, 2.8vw, 1.85rem);
+}
+
+.kitchen-panel__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: clamp(1.15rem, 2.5vw, 1.55rem);
+  border: 1px solid var(--menu-paper-edge);
+  border-radius: 10px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 252, 246, 0.38));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 6px 22px rgba(44, 31, 20, 0.06);
+}
+
+.kitchen-panel__ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.kitchen-panel__ornament-line {
+  width: 1.75rem;
+  height: 1px;
+  background: var(--menu-gold-light);
+}
+
+.kitchen-panel__ornament-diamond {
+  font-size: 0.38rem;
+  line-height: 1;
+  color: var(--menu-gold);
+}
+
+.kitchen-panel__intro-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: var(--menu-ink-muted);
+}
+
+.kitchen-panel__seasonal {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border-left: 2px solid var(--menu-gold-light);
+  background: rgba(184, 148, 46, 0.06);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--menu-ink-muted);
+}
+
+.kitchen-panel__seasonal-label {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--menu-gold);
+}
+
+.kitchen-panel__guide {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.9rem, 2vw, 1.15rem);
+}
+
+.kitchen-panel__guide-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.kitchen-panel__guide-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--menu-gold-light) 20%,
+    var(--menu-gold-light) 80%,
+    transparent
+  );
+}
+
+.kitchen-panel__guide-label {
+  margin: 0;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--menu-gold);
+  white-space: nowrap;
+}
+
+.kitchen-panel__courses {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(0.85rem, 2vw, 1rem);
+}
+
+@media (min-width: 640px) {
+  .kitchen-panel__courses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.9rem, 1.8vw, 1.1rem);
+  }
+}
+
+.kitchen-course-slip {
+  --course-accent: var(--menu-gold);
+  --course-wash: rgba(184, 148, 46, 0.1);
+  position: relative;
+  display: flex;
+  min-height: 100%;
+  padding: 0;
+  border: 1px solid rgba(107, 83, 64, 0.14);
+  border-radius: 2px 10px 10px 2px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.72), var(--course-wash)),
+    repeating-linear-gradient(
+      -12deg,
+      transparent,
+      transparent 11px,
+      rgba(107, 83, 64, 0.025) 11px,
+      rgba(107, 83, 64, 0.025) 12px
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    2px 3px 0 rgba(107, 83, 64, 0.07),
+    0 8px 20px rgba(44, 31, 20, 0.06);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.kitchen-course-slip:hover {
+  transform: translateY(-2px) rotate(0deg) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    2px 4px 0 rgba(107, 83, 64, 0.09),
+    0 12px 28px rgba(44, 31, 20, 0.1);
+}
+
+.kitchen-course-slip--tilt {
+  transform: rotate(0.65deg);
+}
+
+.kitchen-course-slip__tab {
+  flex-shrink: 0;
+  width: 0.55rem;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--course-accent) 82%, white),
+    var(--course-accent)
+  );
+  border-radius: 2px 0 0 2px;
+  box-shadow: inset -1px 0 0 rgba(44, 31, 20, 0.12);
+}
+
+.kitchen-course-slip__tab::after {
+  content: '';
+  position: absolute;
+  top: 0.85rem;
+  left: 0.55rem;
+  width: 0;
+  height: 0;
+  border-top: 0.45rem solid transparent;
+  border-bottom: 0.45rem solid transparent;
+  border-left: 0.45rem solid var(--course-accent);
+  filter: brightness(0.92);
+}
+
+.kitchen-course-slip__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: clamp(0.95rem, 2vw, 1.15rem) clamp(1rem, 2.2vw, 1.2rem);
+}
+
+.kitchen-course-slip__name {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.2rem, 2.4vw, 1.42rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--menu-ink);
+}
+
+.kitchen-course-slip__description {
+  margin: 0;
+  font-size: 0.84rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--menu-ink-muted);
+}
+
+.kitchen-course-slip__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kitchen-course-slip__tag {
+  padding: 0.22rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--course-accent) 35%, transparent);
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--course-accent) 72%, var(--menu-ink));
+  background: color-mix(in srgb, var(--course-accent) 9%, white);
+}
+
+.kitchen-panel__footnote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: clamp(0.9rem, 2vw, 1.1rem) clamp(1rem, 2.5vw, 1.35rem);
+  border: 1px dashed rgba(184, 148, 46, 0.35);
+  border-radius: 8px;
+  background: rgba(184, 148, 46, 0.05);
+  text-align: center;
+}
+
+.kitchen-panel__footnote-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  max-width: 14rem;
+}
+
+.kitchen-panel__footnote-line {
+  flex: 1;
+  height: 1px;
+  background: var(--menu-gold-light);
+}
+
+.kitchen-panel__footnote-diamond {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.5rem;
+  height: 0.5rem;
+  font-size: 0.42rem;
+  line-height: 1;
+  color: var(--menu-gold);
+}
+
+.kitchen-panel__footnote-text {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 0.8rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--menu-ink-muted);
+}
+
+/* ── Menu showcase (unified panel) ──────────────────────────── */
+
+.menu-card-menu-panel {
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--menu-paper-edge);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 2px 12px rgba(44, 31, 20, 0.04);
+}
+
+.menu-card-menu-panel__categories {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.menu-card-menu-category__name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+  color: var(--menu-gold);
+}
+
+.menu-card-menu-category__description {
+  margin-top: 0.35rem;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--menu-ink-muted);
+}
+
+.menu-card-menu-category__items {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.menu-card-menu-category + .menu-card-menu-category {
+  padding-top: clamp(1.5rem, 2.5vw, 2rem);
+  border-top: 1px solid var(--menu-rule);
+}
+
+.menu-card-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px dotted rgba(107, 83, 64, 0.25);
+}
+
+.menu-card-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.menu-card-item--row {
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.menu-card-item__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.menu-card-item__name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--menu-ink);
+}
+
+.menu-card-item__thumb-wrap {
+  flex-shrink: 0;
+  width: clamp(4.5rem, 12vw, 5.5rem);
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--menu-paper-edge);
+  background: #f0ebe3;
+}
+
+.menu-card-item__thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.menu-card-item__price {
+  flex-shrink: 0;
+  min-width: 2.75rem;
+  font-size: 0.92rem;
+  color: var(--menu-gold);
+  text-align: right;
+}
+
+.menu-card-item__description {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--menu-ink-muted);
+}
+
+.menu-card-item__tags {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--menu-gold);
+  margin-top: 0.15rem;
+}
+
+@media (max-width: 479px) {
+  .menu-card-item--row {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .menu-card-item__text {
+    flex: 1 1 100%;
+  }
+
+  .menu-card-item__thumb-wrap {
+    order: 1;
+  }
+
+  .menu-card-item__price {
+    order: 2;
+    margin-left: auto;
+    align-self: center;
+  }
+}
+
+/* ── Space gallery (alternating vignettes) ──────────────────── */
+
+.space-vignettes {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.5vw, 1.35rem);
+}
+
+.space-vignette {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--menu-paper-edge);
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 6px 22px rgba(44, 31, 20, 0.07);
+  transition: box-shadow 0.3s ease;
+}
+
+.space-vignette:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 10px 28px rgba(44, 31, 20, 0.1);
+}
+
+@media (min-width: 768px) {
+  .space-vignette {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    min-height: clamp(11.5rem, 24vw, 14.5rem);
+  }
+
+  .space-vignette--reverse .space-vignette__figure {
+    order: 2;
+  }
+
+  .space-vignette--reverse .space-vignette__story {
+    order: 1;
+  }
+}
+
+.space-vignette__figure {
+  position: relative;
+  margin: 0;
+  min-height: clamp(11rem, 38vw, 13.5rem);
+  overflow: hidden;
+  background: rgba(44, 31, 20, 0.04);
+}
+
+@media (min-width: 768px) {
+  .space-vignette__figure {
+    min-height: 100%;
+  }
+}
+
+.space-vignette__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.space-vignette:hover .space-vignette__image {
+  transform: scale(1.03);
+}
+
+.space-vignette__story {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: clamp(1.15rem, 2.8vw, 1.65rem);
+  border-top: 1px solid var(--menu-rule);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(250, 247, 242, 0.35) 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .space-vignette__story {
+    border-top: none;
+    border-inline-start: 1px solid var(--menu-rule);
+  }
+
+  .space-vignette--reverse .space-vignette__story {
+    border-inline-start: none;
+    border-inline-end: 1px solid var(--menu-rule);
+  }
+}
+
+.space-vignette__rule {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+
+.space-vignette__rule-line {
+  width: 1.75rem;
+  height: 1px;
+  background: var(--menu-gold-light);
+}
+
+.space-vignette__rule-diamond {
+  font-size: 0.38rem;
+  line-height: 1;
+  color: var(--menu-gold);
+}
+
+.space-vignette__title {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.35rem, 2.8vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--menu-ink);
+}
+
+.space-vignette__copy {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(0.92rem, 1.6vw, 1.02rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--menu-ink-muted);
+  text-wrap: pretty;
+}
+
+/* ── Testimonials (guest notes) ─────────────────────────────── */
+
+.menu-card-quotes-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+@media (min-width: 1024px) {
+  .menu-card-quotes-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.menu-card-quote {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--menu-paper-edge);
+  background: rgba(255, 255, 255, 0.4);
+  height: 100%;
+}
+
+.menu-card-quote__mark {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--menu-gold);
+  opacity: 0.35;
+  margin-bottom: -0.5rem;
+}
+
+.menu-card-quote__stars {
+  font-size: 0.85rem;
+  color: var(--menu-gold);
+  letter-spacing: 0.1em;
+}
+
+.menu-card-quote__text {
+  flex: 1;
+  margin-top: 1rem;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--menu-ink);
+}
+
+.menu-card-quote__footer {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--menu-paper-edge);
+}
+
+.menu-card-quote__author {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--menu-ink);
+}
+
+.menu-card-quote__role {
+  font-size: 0.75rem;
+  color: var(--menu-ink-muted);
+  margin-top: 0.15rem;
+}
+
+/* ── Reserve panel ──────────────────────────────────────────── */
+
+.reserve-panel {
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--menu-paper-edge);
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 6px 22px rgba(44, 31, 20, 0.07);
+}
+
+.reserve-panel__stage {
+  display: flex;
+  flex-direction: column;
+}
+
+.reserve-panel__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 768px) {
+  .reserve-panel__split {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    min-height: clamp(15rem, 32vw, 18rem);
+  }
+}
+
+.reserve-panel__brief {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.35rem, 3vw, 1.85rem);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(250, 247, 242, 0.2) 100%
+  );
+}
+
+.reserve-panel__brief-kicker {
+  margin: 0 0 0.85rem;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--menu-gold);
+}
+
+.reserve-panel__notes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 0.65rem minmax(0, 1fr);
+  column-gap: 0.6rem;
+  row-gap: 0.65rem;
+  align-items: baseline;
+}
+
+.reserve-panel__note {
+  display: contents;
+}
+
+.reserve-panel__note-mark {
+  justify-self: center;
+  font-size: 0.58rem;
+  line-height: 1;
+  color: var(--menu-gold);
+}
+
+.reserve-panel__note-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(0.98rem, 1.7vw, 1.08rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--menu-ink-muted);
+}
+
+.reserve-panel__cta-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: clamp(1.5rem, 3.5vw, 2rem) clamp(1.25rem, 3vw, 1.75rem);
+  text-align: center;
+  color: #f4ede3;
+  background: linear-gradient(165deg, #3a2a1c 0%, #2c1f14 48%, #231810 100%);
+  border-top: 1px solid var(--menu-rule);
+}
+
+@media (min-width: 768px) {
+  .reserve-panel__cta-card {
+    border-top: none;
+    border-inline-start: 1px solid rgba(212, 184, 90, 0.22);
+  }
+}
+
+.reserve-panel__cta-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 50% 0%,
+      rgba(212, 184, 90, 0.16),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 50% 40% at 80% 100%,
+      rgba(196, 92, 38, 0.08),
+      transparent 70%
+    );
+}
+
+.reserve-panel__cta-card > *:not(.reserve-panel__cta-glow) {
+  position: relative;
+  z-index: 1;
+}
+
+.reserve-panel__cta-kicker {
+  margin: 0;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(212, 184, 90, 0.85);
+}
+
+.reserve-panel__primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: min(100%, 16rem);
+  padding: 0.8rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-family: inherit;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #2c1f14;
+  background: linear-gradient(180deg, #f0e0a8 0%, #d4b85a 100%);
+  cursor: pointer;
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition:
+    filter 0.2s ease,
+    transform 0.2s ease;
+}
+
+.reserve-panel__primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.reserve-panel__channels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 20rem;
+}
+
+.reserve-panel__channel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  flex: 1 1 calc(50% - 0.5rem);
+  min-width: 7.5rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgba(244, 237, 227, 0.88);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.reserve-panel__channel:hover {
+  color: var(--menu-gold-light);
+  border-color: rgba(212, 184, 90, 0.35);
+  background: rgba(212, 184, 90, 0.1);
+}
+
+.reserve-panel__btn-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.reserve-panel__btn-icon svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.reserve-panel__closing {
+  margin: 0;
+  padding: clamp(1rem, 2.5vw, 1.25rem) clamp(1.25rem, 3vw, 1.75rem);
+  text-align: center;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1rem, 1.8vw, 1.12rem);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--menu-ink-muted);
+  border-top: 1px solid var(--menu-rule);
+  background: rgba(250, 247, 242, 0.35);
+}
+
+.menu-card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.75rem;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.menu-card-btn--primary {
+  color: var(--menu-paper);
+  background-color: var(--menu-ink);
+  border-color: var(--menu-ink);
+}
+
+.menu-card-btn--primary:hover {
+  background-color: #3d2c1e;
+}
+
+.menu-card-btn--secondary {
+  color: var(--menu-ink);
+  background-color: transparent;
+  border-color: var(--menu-gold);
+}
+
+.menu-card-btn--secondary:hover {
+  background-color: rgba(184, 148, 46, 0.08);
+}
+
+/* ── Visit Us panel ─────────────────────────────────────────── */
+
+.visit-panel {
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--menu-paper-edge);
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 6px 22px rgba(44, 31, 20, 0.07);
+}
+
+.visit-panel__stage {
+  display: flex;
+  flex-direction: column;
+}
+
+.visit-panel__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(1.5rem, 3.5vw, 2rem) clamp(1.25rem, 3vw, 2rem);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(250, 247, 242, 0.28) 100%
+  );
+  border-bottom: 1px solid var(--menu-rule);
+}
+
+.visit-panel__ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.65rem;
+}
+
+.visit-panel__ornament-line {
+  width: 1.75rem;
+  height: 1px;
+  background: var(--menu-gold-light);
+}
+
+.visit-panel__ornament-diamond {
+  font-size: 0.38rem;
+  line-height: 1;
+  color: var(--menu-gold);
+}
+
+.visit-panel__hero-eyebrow {
+  margin: 0;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--menu-gold);
+}
+
+.visit-panel__address {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.55rem;
+}
+
+.visit-panel__street {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.45rem, 3.2vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--menu-ink);
+}
+
+.visit-panel__street .menu-card-numeral,
+.visit-panel__city .menu-card-numeral {
+  line-height: inherit;
+  font-style: normal;
+}
+
+.visit-panel__street .menu-card-numeral--inline {
+  font-size: 0.82em;
+  font-weight: 600;
+}
+
+.visit-panel__city {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--menu-ink-muted);
+}
+
+.visit-panel__directions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.1rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--menu-ink);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--menu-gold-light);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.visit-panel__directions:hover {
+  color: var(--menu-gold);
+  border-color: var(--menu-gold);
+  background: rgba(184, 148, 46, 0.08);
+}
+
+.visit-panel__directions .visit-panel__icon-svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.visit-panel__details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 768px) {
+  .visit-panel__details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.visit-panel__block {
+  padding: clamp(1.25rem, 2.8vw, 1.65rem);
+}
+
+.visit-panel__block + .visit-panel__block {
+  border-top: 1px solid var(--menu-rule);
+}
+
+@media (min-width: 768px) {
+  .visit-panel__block + .visit-panel__block {
+    border-top: none;
+    border-inline-start: 1px solid var(--menu-rule);
+  }
+}
+
+.visit-panel__block-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.visit-panel__block-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  color: var(--menu-gold);
+  background: rgba(184, 148, 46, 0.1);
+  border: 1px solid rgba(184, 148, 46, 0.22);
+}
+
+.visit-panel__icon-svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.visit-panel__block-title {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.2rem, 2.4vw, 1.45rem);
+  font-weight: 700;
+  color: var(--menu-gold);
+}
+
+.visit-panel__hours {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.visit-panel__hours-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px dotted rgba(107, 83, 64, 0.22);
+  font-size: 0.88rem;
+}
+
+.visit-panel__hours-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.visit-panel__hours-row dt {
+  font-weight: 600;
+  color: var(--menu-ink);
+}
+
+.visit-panel__hours-row dd {
+  margin: 0;
+  text-align: right;
+  color: var(--menu-ink-muted);
+}
+
+.visit-panel__hours-row--closed dd {
+  font-style: italic;
+  color: rgba(107, 83, 64, 0.72);
+}
+
+.visit-panel__contacts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.visit-panel__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.visit-panel__contact-label {
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--menu-gold);
+}
+
+.visit-panel__contact-link {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--menu-ink);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  word-break: break-word;
+}
+
+.visit-panel__contact-link:hover {
+  color: var(--menu-gold);
+}
+
+/* ── About panel ────────────────────────────────────────────── */
+
+.about-panel {
+  --about-ink: var(--menu-ink, #2c1f14);
+  --about-muted: var(--menu-ink-muted, #6b5340);
+}
+
+.about-panel__stage {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.about-panel__story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2.5vw, 1.35rem);
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--menu-paper-edge);
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 6px 22px rgba(44, 31, 20, 0.07);
+}
+
+@media (min-width: 768px) {
+  .about-panel__story {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    min-height: clamp(14rem, 28vw, 18rem);
+  }
+}
+
+.about-panel__figure {
+  position: relative;
+  margin: 0;
+  min-height: clamp(12rem, 40vw, 15rem);
+  overflow: hidden;
+  background: rgba(44, 31, 20, 0.04);
+}
+
+@media (min-width: 768px) {
+  .about-panel__figure {
+    min-height: 100%;
+  }
+}
+
+.about-panel__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-panel__caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 0.65rem 0.85rem;
+  background: linear-gradient(180deg, transparent, rgba(44, 31, 20, 0.72));
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.about-panel__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: clamp(1.15rem, 2.8vw, 1.65rem);
+}
+
+.about-panel__ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.about-panel__ornament-line {
+  width: 1.75rem;
+  height: 1px;
+  background: var(--menu-gold-light);
+}
+
+.about-panel__ornament-diamond {
+  font-size: 0.38rem;
+  line-height: 1;
+  color: var(--menu-gold);
+}
+
+.about-panel__heritage {
+  margin: 0;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--menu-gold);
+}
+
+.about-panel__story-text {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(0.98rem, 1.8vw, 1.08rem);
+  font-weight: 500;
+  line-height: 1.62;
+  color: var(--about-ink);
+  text-wrap: pretty;
+}
+
+.about-panel__chef-quote {
+  margin: 0.35rem 0 0;
+  padding: 0.85rem 0 0;
+  border-top: 1px solid var(--menu-paper-edge);
+}
+
+.about-panel__chef-quote p {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.02rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--about-muted);
+}
+
+.about-panel__chef-quote footer {
+  margin-top: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--about-muted);
+}
+
+.about-panel__values {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(0.85rem, 2vw, 1rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .about-panel__values {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.about-panel__value {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: clamp(1rem, 2.2vw, 1.25rem);
+  border: 1px solid var(--menu-paper-edge);
+  background: rgba(255, 255, 255, 0.42);
+  height: 100%;
+}
+
+.about-panel__value-mark {
+  font-size: 0.42rem;
+  line-height: 1;
+  color: var(--menu-gold);
+}
+
+.about-panel__value-title {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.1rem, 2.2vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--about-ink);
+}
+
+.about-panel__value-copy {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.52;
+  color: var(--about-muted);
+}
+
+.about-panel__pull-quote {
+  margin: 0;
+  padding: clamp(1.15rem, 2.5vw, 1.5rem);
+  border: 1px solid rgba(184, 148, 46, 0.22);
+  background: linear-gradient(
+    135deg,
+    rgba(184, 148, 46, 0.08) 0%,
+    rgba(255, 255, 255, 0.35) 100%
+  );
+  text-align: center;
+}
+
+.about-panel__pull-quote-text {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--about-ink);
+}
+
+.about-panel__pull-quote-author {
+  margin-top: 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--about-muted);
+}
+
+/* ── Active plate nav ───────────────────────────────────────── */
+
+.restaurant-plate-nav--active {
+  filter: drop-shadow(0 6px 16px rgba(201, 162, 39, 0.45));
+  transform: translateY(-2px) scale(1.06);
+}
+
+.restaurant-plate-nav--active .restaurant-plate-nav__label {
+  color: #8b6914;
+}
+
+@media (max-width: 767px) {
+  .menu-linen__surface {
+    border-radius: 8px;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.94) inset,
+      0 0 0 1px rgba(212, 184, 90, 0.12) inset,
+      0 18px 44px rgba(44, 31, 20, 0.16),
+      0 6px 18px rgba(44, 31, 20, 0.1);
+  }
+}
